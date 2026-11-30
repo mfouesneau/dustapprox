@@ -155,6 +155,8 @@ the Gaia :math:`G_{BP}-G_{RP}` color:
 
 """
 
+import os
+from importlib import resources
 from typing import Union, cast
 
 import numpy as np
@@ -162,6 +164,8 @@ import numpy.typing as npt
 import pandas as pd
 
 from ..io import ecsv
+
+_DATA_PATH_ = str(resources.files("dustapprox").joinpath("data"))
 
 
 class dr3_ext:
@@ -184,8 +188,17 @@ class dr3_ext:
         The extinction coefficients
     """
 
-    def __init__(self, data="gaia_C1_extinction.ecsv"):
-        """Constructor that loads the external data table."""
+    def __init__(self, data: str = "gaia_C1_extinction.ecsv"):
+        """Constructor that loads the external data table.
+
+        Parameters
+        ----------
+        data : str
+            Path to the coefficient table. A bare filename that does not exist
+            in the current directory is looked up in the package data directory.
+        """
+        if not os.path.exists(data):
+            data = os.path.join(_DATA_PATH_, data)
         df = ecsv.read(data)
         self.data = cast(pd.DataFrame, df).set_index("X")
 
