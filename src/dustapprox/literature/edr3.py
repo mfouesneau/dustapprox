@@ -111,6 +111,8 @@ class edr3_ext:
         float or array_like
             The extinction coefficient A_x / A_0
         """
+        # Map public band names ('G', 'BP', 'RP') to internal Kname ('kG', 'kBP', 'kRP'; A(name) / A0)
+        name = {"G": "kG", "BP": "kBP", "RP": "kRP"}.get(name, name)
         if flavor == "top":
             data = self.Ay_top
         else:
